@@ -6,12 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Конференции.РФ</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"
-        defer></script>
-    
+    <link rel="stylesheet" href="{{ asset('web/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('web/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <script type="module" src="{{ asset('web/bootstrap/js/bootstrap.min.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('web/css/base.css') }}">
 </head>
 <header>
     <nav class="navbar md:navbar-expand bg-1">
@@ -64,6 +62,7 @@
 </header>
 
 <main></main>
+
 <body>
 
 </body>
