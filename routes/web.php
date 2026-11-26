@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MainPageController;
 
-Route::get('/', function () {
-    return view('pages.main');
-});
+Route::get('/', MainPageController::class);

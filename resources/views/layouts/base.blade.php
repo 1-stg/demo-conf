@@ -8,63 +8,62 @@
     <title>Конференции.РФ</title>
     <link rel="stylesheet" href="{{ asset('web/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('web/bootstrap-icons/bootstrap-icons.min.css') }}">
-    <script type="module" src="{{ asset('web/bootstrap/js/bootstrap.min.js') }}" defer></script>
+    <script src="{{ asset('web/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
     <link rel="stylesheet" href="{{ asset('web/css/base.css') }}">
 </head>
+
 <header>
-    <nav class="navbar md:navbar-expand bg-1">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Navbar</a>
-            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
-                aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand d-flex justify-content-center align-items-center gap-2" href="{{ url('/') }}">
+                <i class="bi bi-buildings"></i>
+                <h1 class="pb-0 mb-0 fw-bold fs-5">Конференции.РФ</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
             </button>
-            <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
-                <div class="drawer-header">
-                    <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                </div>
-                <div class="drawer-body mb-2 md:mb-0">
-                    <ul class="nav navbar-nav me-auto">
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    @admin
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            <a class="nav-link" href="{{ url('/admin') }}">Админ-панель</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Link</a>
-                        </li>
-                        <li class="nav-item">
-                            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
-                                Menu
-                            </button>
-                            <div class="menu">
-                                <a class="menu-item" href="#">Action</a>
-                                <a class="menu-item" href="#">Another action</a>
-                                <hr class="menu-divider">
-                                <a class="menu-item" href="#">Something else here</a>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-                        </li>
-                    </ul>
-                    <form class="hstack gap-2" role="search">
-                        <input class="form-control" type="search" placeholder="Search" aria-label="Search" />
-                        <button class="btn-solid btn-icon theme-secondary" type="submit">
-                            <svg class="bi" width="16" height="16">
-                                <use href="#search" />
-                            </svg>
-                        </button>
-                    </form>
-                </div>
-            </dialog>
+                    @endadmin
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="bi bi-person-circle"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            @guest
+                                <li><a class="dropdown-item" href="{{ url('/login') }}">Вход</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/register') }}">Регистрация</a></li>
+                            @endguest
+
+                            @auth
+                                <li><a class="dropdown-item" href="{{ url('/profile') }}">Профиль</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/create-application') }}">Создать заявку</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/logout') }}">Выйти</a></li>
+                            @endauth
+                        </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 </header>
 
-<main></main>
+<main class="min-dvh-90 container mt-4 background-background">
+    @yield('main')
+</main>
+
+<footer class="text-center p-3">
+    <h4 class="fs-5">&copy; 2026.</h4>
+</footer>
 
 <body>
-
 </body>
 
 </html>

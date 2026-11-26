@@ -1,3 +1,122 @@
+/* Базовые стили */
+
+:root {
+    --blue: #007bff;
+    --dark-blue: #0d47a1;
+    --grey: #6c757d;
+    --background: #f8f9fa;
+    --contrast: #ffffff;
+
+}
+
+.color-blue {
+    color: var(--blue) !important;
+}
+
+.color-dark-blue {
+    color: var(--dark-blue) !important;
+}
+
+.color-grey {
+    color: var(--grey) !important;
+}
+
+.color-background {
+    color: var(--background) !important;
+}
+
+.color-contrast {
+    color: var(--contrast) !important;
+}
+
+.background-blue {
+    background-color: var(--blue) !important;
+}
+
+.background-dark-blue {
+    background-color: var(--dark-blue) !important;
+}
+
+.background-grey {
+    background-color: var(--grey) !important;
+}
+
+.background-background {
+    background-color: var(--background) !important;
+}
+
+.background-contrast {
+    background-color: var(--contrast) !important;
+}
+
+
+.btn {
+    background-color: var(--blue);
+    border-color: var(--blue);
+}
+
+.btn:hover {
+    background-color: var(--dark-blue);
+    border-color: var(--dark-blue);
+}
+
+/* Разные стили */
+
+body {
+    background-color: var(--background);
+}
+
+.navbar {
+    background-color: var(--dark-blue);
+
+    --bs-navbar-color: var(--contrast);
+    --bs-navbar-hover-color: var(--blue);
+    --bs-navbar-active-color: var(--contrast);
+    --bs-navbar-brand-color: var(--contrast);
+    --bs-navbar-brand-hover-color: var(--blue);
+}
+
+footer {
+    background-color: var(--dark-blue);
+    color: var(--contrast) !important;
+}
+
+.min-dvh-90 {
+    min-height: 90dvh;
+}
+
+/* Стили шрифтов */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-bottom: 0px;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 36px;
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 24px;
+}
+
+h3 {
+    font-weight: 400;
+    font-size: 18px;
+}
+
+p {
+    font-weight: 400;
+    font-size: 12px;
+    font-style: italic;
+}
+
 @font-face {
     font-family: "PT Sans";
     src: url("../fonts/PT_Sans/PTSans-Regular.ttf") format("truetype");
@@ -30,6 +149,146 @@
     font-display: swap;
 }
 
-body {
-    font-family: "PT Sans", Arial, sans-serif;
+
+* {
+    font-family: "PT Sans" !important;
+}
+
+/* Карусель */
+
+#carouselExampleInterval {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    background-color: #1a1a1a;
+}
+
+#carouselExampleInterval .carousel-item img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    object-position: center;
+}
+
+#carouselExampleInterval .carousel-control-prev,
+#carouselExampleInterval .carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    /* Эффект матового стекла */
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.85;
+    transition: all 0.25s ease;
+}
+
+#carouselExampleInterval .carousel-control-prev {
+    left: 20px;
+}
+
+#carouselExampleInterval .carousel-control-next {
+    right: 20px;
+}
+
+#carouselExampleInterval .carousel-control-prev:hover,
+#carouselExampleInterval .carousel-control-next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+    opacity: 1;
+    transform: translateY(-50%) scale(1.08);
+}
+
+#carouselExampleInterval .carousel-control-prev-icon,
+#carouselExampleInterval .carousel-control-next-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+@media (max-width: 992px) {
+    #carouselExampleInterval .carousel-item img {
+        height: 420px;
+    }
+}
+
+@media (max-width: 576px) {
+    #carouselExampleInterval {
+        border-radius: 10px;
+    }
+
+    #carouselExampleInterval .carousel-item img {
+        height: 280px;
+    }
+
+    #carouselExampleInterval .carousel-control-prev,
+    #carouselExampleInterval .carousel-control-next {
+        width: 38px;
+        height: 38px;
+    }
+
+    #carouselExampleInterval .carousel-control-prev {
+        left: 10px;
+    }
+
+    #carouselExampleInterval .carousel-control-next {
+        right: 10px;
+    }
+}
+
+/* Карточки */
+
+.card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.card-img-top {
+    height: 15rem !important;
+}
+
+/* Поиск */
+
+
+/* Главная страница */
+
+.home-intro {
+    background-color: var(--dark-blue);
+    color: var(--contrast);
+    min-height: 260px;
+}
+
+.home-label {
+    color: var(--contrast);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.home-title {
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--contrast);
+}
+
+.home-title span {
+    color: var(--blue);
+}
+
+.home-description {
+    color: var(--contrast);
+    opacity: 0.85;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.home-search {
+    background-color: var(--contrast);
+    border: 1px solid rgba(13, 71, 161, 0.1);
+    min-height: 260px;
+    box-shadow: 0 4px 15px rgba(13, 71, 161, 0.07);
+}
+
+.home-search .form-control {
+    font-size: 14px;
 }
