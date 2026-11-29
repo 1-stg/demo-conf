@@ -53,11 +53,13 @@
 .btn {
     background-color: var(--blue);
     border-color: var(--blue);
+    color: var(--contrast);
 }
 
 .btn:hover {
     background-color: var(--dark-blue);
     border-color: var(--dark-blue);
+    color: var(--contrast);
 }
 
 /* Разные стили */
@@ -291,4 +293,18 @@ p {
 
 .home-search .form-control {
     font-size: 14px;
+}
+
+/* Формы */
+.form-label {
+    padding-left: 5px;
+}
+
+form {
+    background-color: var(--contrast);
+}
+
+.invalid-feedback {
+    padding-left: 5px;
+    margin-top: 5px;
 }
