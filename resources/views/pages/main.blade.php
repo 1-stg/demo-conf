@@ -95,7 +95,7 @@
             <div class="col">
                 <div class="card w-100 h-100 shadow-sm">
                     <img src="{{ asset("web/photos/conf/conf-$room->id.$room->photo") }}" class="card-img-top"
-                        alt="Фото конференции">
+                        alt="Фото конференции" loading="lazy">
                     <div class="card-body d-flex flex-column gap-2 justify-content-between">
                         <h5 class="card-title">{{ $room->name }}</h5>
                         <a href="/create-application/{{ $room->id }}" class="btn btn-primary w-100 rounded-4">Подать

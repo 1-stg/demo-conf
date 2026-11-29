@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Application extends Model
 {
     protected $fillable = ['room_id', 'conf_start', 'payment_id', 'status_id', 'user_id'];
+    public $timestamps = false;
 
     public function payment()
     {
@@ -36,8 +37,7 @@ class Application extends Model
     protected function casts(): array
     {
         return [
-            'start_conf' => 'datetime',
+            'conf_start' => 'datetime',
         ];
     }
-    public $timestamps = false;
 }
