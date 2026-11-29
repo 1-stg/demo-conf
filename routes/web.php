@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MainPageController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ApplicationController;
@@ -25,4 +26,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/create-application/{room_id?}', [ApplicationController::class, 'showApplicationCreateForm']);
     Route::post('/create-application', [ApplicationController::class, 'createApplication']);
+});
+
+Route::middleware('admin')->group(function () {
+    Route::get('/admin', [AdminController::class, 'showAdminPage']);
+
+    Route::post('/switch-status', [AdminController::class, 'switchStatus']);
 });

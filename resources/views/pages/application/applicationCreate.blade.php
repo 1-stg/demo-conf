@@ -12,7 +12,7 @@
         <x-bf::select name="payment_id" label="Тип оплаты" :choices="$payments" placeholder="Выберите тип оплаты"
             class="rounded-4" />
         <x-bf::hidden name="user_id" :value="auth()->user()->id" />
-        <x-bf::date name="conf_start" label="Дата начала" class="rounded-4" />
+        <x-bf::datetime-local name="conf_start" label="Дата начала" class="rounded-4" />
         <x-bf::submit class="rounded-4 btn w-100 mt-3">Создать заявку</x-bf::submit>
     </x-bf::form>
 @endsection

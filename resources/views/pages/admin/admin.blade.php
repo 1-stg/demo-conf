@@ -1,0 +1,54 @@
+@extends('layouts.base')
+
+@section('main')
+    @if (session('success'))
+        <div class="alert alert-success rounded-4 text-center">{{ session('success') }}</div>
+    @endif
+
+    @if ($applications->isEmpty())
+        <div class="alert alert-info rounded-4 text-center">У вас пока нет заявок.</div>
+    @else
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 mb-3">
+            @foreach ($applications as $application)
+                <div class="col">
+                    <div class="card w-100 h-100 shadow-sm">
+                        @if ($application->room)
+                            <img src="{{ asset("web/photos/conf/conf-{$application->room->id}.{$application->room->photo}") }}"
+                                class="card-img-top" alt="Фото конференции" loading="lazy">
+                        @endif
+
+                        <div class="card-body d-flex flex-column gap-2 justify-content-between">
+                            <h5 class="card-title fw-bold border-bottom pb-3">
+                                {{ $application->room?->name ?? 'Зал не указан' }}
+                            </h5>
+
+                            <h5 class="card-text">
+                                Дата начала:
+                                <span class="fw-bold">{{ $application->conf_start?->format('d.m.Y в H:i') }}</span>
+                            </h5>
+
+                            <h5 class="card-text">
+                                Тип оплаты:
+                                <span class="fw-bold">{{ $application->payment?->name ?? 'Не указан' }}</span>
+                            </h5>
+
+                            <h5 class="card-text">
+                                Пользователь:
+                                <span class="fw-bold">{{ $application->user?->login ?? 'Не указан' }}</span>
+                            </h5>
+
+                            <h5 class="card-text">
+                                <x-bf::form url="/switch-status" method="post">
+                                    <x-bf::select name="status_id" label="Статус заявки" :choices="$statuses"
+                                        placeholder="Выберите статус" :selected="$application->status_id" class="rounded-4" />
+                                    <x-bf::hidden name="application_id" :value="$application->id"></x-bf::hidden>
+                                    <x-bf::submit class="rounded-4 btn w-100">Изменить статус</x-bf::submit>
+                                </x-bf::form>
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @endif
+@endsection
