@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MainPageController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ApplicationController;
+
 
 Route::get('/', MainPageController::class);
 
@@ -13,4 +15,14 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/logout', [AuthController::class, 'logout']);
+
+    Route::get('/profile', [ApplicationController::class, 'showProfilePage']);
+    Route::post('/create-comment', [ApplicationController::class, 'createComment']);
+
+    Route::get('/create-application/{room_id?}', [ApplicationController::class, 'showApplicationCreateForm']);
+    Route::post('/create-application', [ApplicationController::class, 'createApplication']);
 });

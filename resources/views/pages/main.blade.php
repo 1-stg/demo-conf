@@ -1,6 +1,9 @@
 @extends('layouts.base')
 
 @section('main')
+    @if (session('success'))
+        <div class="alert alert-success rounded-4 text-center">{{ session('success') }}</div>
+    @endif
     <div id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
         <div class="carousel-inner">
             <div class="carousel-item active ">
@@ -78,7 +81,7 @@
                         </button>
                     </div>
 
-                    <small class="color-grey mt-2 d-block">
+                    <small class="color-grey mt-2 d-block ps-1">
                         Найдите подходящее мероприятие за несколько секунд.
                     </small>
                 </form>
@@ -95,7 +98,7 @@
                         alt="Фото конференции">
                     <div class="card-body d-flex flex-column gap-2 justify-content-between">
                         <h5 class="card-title">{{ $room->name }}</h5>
-                        <a href="/create-application" class="btn btn-primary w-100 rounded-4">Подать
+                        <a href="/create-application/{{ $room->id }}" class="btn btn-primary w-100 rounded-4">Подать
                             заявку</a>
                     </div>
                 </div>
