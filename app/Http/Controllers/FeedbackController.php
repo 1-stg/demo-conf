@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreContactRequest;
 use Illuminate\Http\Request;
 use App\Models\Feedback;
 
@@ -13,19 +14,9 @@ class FeedbackController extends Controller
         return view('pages.feedback.feedbackCreate');
     }
 
-    public function createFeedback(Request $request)
+    public function createFeedback(StoreContactRequest $request)
     {
-        // phpinfo();
-        // var_dump($request->file('file'));
-        // die;
-
-        $data = $request->validate([
-            'email' => 'required|email',
-            'text' => 'required|string|max:2500',
-            'file' => 'nullable|file|max:5000|mimes:png,jpg,jpeg,webp,gif',
-        ]);
-
-
+        $data = $request->validated();
 
         $data['file'] = null;
 

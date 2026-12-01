@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Validator;
+use App\Http\Requests\StoreUserRequest;
+
 
 class AuthController extends Controller
 {
@@ -34,15 +35,9 @@ class AuthController extends Controller
         return redirect('/login')->with('error', "Неверный логин или пароль.");
     }
 
-    public function register(Request $request)
+    public function register(StoreUserRequest $request)
     {
-        $data = $request->validate([
-            'login' => 'required|string|min:6|regex:/^[a-zA-Z0-9]+$/|unique:users,login',
-            'fio' => 'required|string|min:6|regex:/^[а-яА-ЯёЁ\s]+$/u',
-            'phone' => 'required|string|min:10|max:30|regex:/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/',
-            'email' => 'required|email|max:255',
-            'password' => 'required|string|min:6|max:255',
-        ]);
+        $data = $request->validated();
 
         User::create($data);
 
