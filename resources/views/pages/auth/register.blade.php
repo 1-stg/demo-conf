@@ -2,5 +2,4 @@
 
 @section('main')
     <livewire:register-validation />
-
 @endsection
