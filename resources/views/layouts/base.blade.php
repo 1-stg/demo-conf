@@ -31,6 +31,9 @@
                             <a class="nav-link" href="{{ url('/admin') }}">Админ-панель</a>
                         </li>
                     @endadmin
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url('/feedback') }}">Обратная связь</a>
+                    </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
@@ -44,7 +47,8 @@
 
                             @auth
                                 <li><a class="dropdown-item" href="{{ url('/profile') }}">Профиль</a></li>
-                                <li><a class="dropdown-item" href="{{ url('/create-application') }}">Создать заявку</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/create-application') }}">Создать заявку</a>
+                                </li>
                                 <li><a class="dropdown-item" href="{{ url('/logout') }}">Выйти</a></li>
                             @endauth
                         </ul>

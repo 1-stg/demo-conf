@@ -4,11 +4,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MainPageController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\ApplicationController;
 
 
 Route::get('/', MainPageController::class);
 
+Route::get('/feedback', [FeedbackController::class, 'showFeedbackForm']);
+Route::post('/feedback-create', [FeedbackController::class, 'createFeedback']);
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
