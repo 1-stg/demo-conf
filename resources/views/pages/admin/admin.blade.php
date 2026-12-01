@@ -5,6 +5,61 @@
         <div class="alert alert-success rounded-4 text-center">{{ session('success') }}</div>
     @endif
 
+    <div class="p-3 background-dark-blue rounded-4 mb-3">
+        <form method="GET">
+            <div class="row g-3 background-dark-blue rounded-3">
+                <div class="col-12 col-lg-4">
+                    <input type="text" name="search" class="form-control rounded-4" id="search"
+                        placeholder="Поиск по названию" value="{{ request('search') }}">
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <select class="form-select rounded-4" name="status_id">
+                        <option value="">Все статусы</option>
+                        @foreach ($statuses as $id => $status)
+                            <option value="{{ $id }}" @selected(request('status_id') == $id)>{{ $status }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <select class="form-select rounded-4" name="room_id">
+                        <option value="">Все залы</option>
+                        @foreach ($rooms as $id => $room)
+                            <option value="{{ $id }}" @selected(request('room_id') == $id)>{{ $room }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <select class="form-select rounded-4" name="payment_id">
+                        <option value="">Типы оплаты</option>
+                        @foreach ($payments as $id => $payment)
+                            <option value="{{ $id }}" @selected(request('payment_id') == $id)>{{ $payment }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <select class="form-select rounded-4" name="sort">
+                        <option value="">Дата начала</option>
+                        <option value="date_desc" @selected(request('sort') == 'date_desc')>Сначала старые</option>
+                        <option value="date_asc" @selected(request('sort') == 'date_asc')>Сначала новые</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <button type="submit" class="btn rounded-4 w-100">Найти</button>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <a href="{{ url()->current() }}" class="btn rounded-4 w-100">Сбросить</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+
     @if ($applications->isEmpty())
         <div class="alert alert-info rounded-4 text-center">У вас пока нет заявок.</div>
     @else
@@ -51,4 +106,5 @@
             @endforeach
         </div>
     @endif
+    {{ $applications->links() }}
 @endsection
