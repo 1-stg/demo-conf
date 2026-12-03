@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\Payment;
 use App\Models\Status;
 use App\Models\Room;
+use App\Models\ApplicationStatusHistory;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -56,11 +57,13 @@ class AdminController extends Controller
             'application_id' => 'required',
             'status_id' => 'required',
         ]);
-
+        
         $application = Application::findOrFail($data['application_id']);
         $application->status_id = $data['status_id'];
-
+        
         $application->save();
+
+        ApplicationStatusHistory::create($data);
 
         return redirect('/admin')->with('success', 'Вы успешно изменили статус заявки.');
     }

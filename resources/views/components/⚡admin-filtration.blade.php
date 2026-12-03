@@ -64,7 +64,7 @@ new class extends Component {
     #[Computed]
     public function applications()
     {
-        $query = Application::with(['room', 'payment', 'status', 'review', 'user']);
+        $query = Application::with(['room', 'payment', 'status', 'review', 'user', 'status_history']);
 
         if ($this->search !== '') {
             $query->whereHas('room', function ($q) {
@@ -140,7 +140,7 @@ new class extends Component {
     </div>
 
     @if ($this->applications->isEmpty())
-        <div class="alert alert-info rounded-4 text-center">У вас пока нет заявок.</div>
+        <div class="alert alert-info rounded-4 text-center">Ничего не найдено.</div>
     @else
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 mb-3">
             @foreach ($this->applications as $application)
@@ -171,7 +171,7 @@ new class extends Component {
                                 <span class="fw-bold">{{ $application->user?->login ?? 'Не указан' }}</span>
                             </h5>
 
-                            <div class="card-text">
+                            <div class="card-text @if (count($application->status_history) > 0) border-bottom pb-3 mb-1 @endif">
                                 <x-bf::form url="/switch-status" method="post" disable-errors>
                                     <x-bf::select name="status_id" label="Статус заявки" :choices="$this->statuses"
                                         placeholder="Выберите статус" :selected="$application->status_id" class="rounded-4" />
@@ -179,6 +179,14 @@ new class extends Component {
                                     <x-bf::submit class="rounded-4 btn w-100">Изменить статус</x-bf::submit>
                                 </x-bf::form>
                             </div>
+
+                            @foreach ($application->status_history as $switch_status)
+                                <h4 class="fs-6 fw-normal border-bottom pb-3 mb-1">
+                                    Обновлён статус - "{{ $switch_status->status->name }}" в
+                                    {{ $switch_status->created_at->format('d.m.Y в H:i') }}
+                                </h4>
+                            @endforeach
+
                         </div>
                     </div>
                 </div>

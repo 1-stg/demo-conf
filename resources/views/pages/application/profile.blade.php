@@ -37,19 +37,29 @@
                                 <span class="fw-bold">{{ $application->status?->name ?? 'Не указан' }}</span>
                             </h5>
 
-                            @if ($application->review)
-                                <h5 class="card-text">
-                                    Ваш комментарий:
-                                    <span class="fw-bold">{{ $application->review->text }}</span>
-                                </h5>
-                            @else
-                                <x-bf::form url="/create-comment" method="post">
-                                    <x-bf::hidden value="{{ $application->id }}" name="application_id" />
-                                    <x-bf::textarea label="Комментарий" placeholder="Оставьте комментарий тут..."
-                                        rows="1" class="rounded-4" name="text" />
-                                    <x-bf::submit class="btn w-100 rounded-4">Оставить комментарий</x-bf::submit>
-                                </x-bf::form>
-                            @endif
+                            <div class="@if (count($application->status_history) > 0) border-bottom pb-3 mb-1 @endif>
+                                @if ($application->review)
+                                    <h5 class="card-text">
+                                        Ваш комментарий:
+                                        <span class="fw-bold">{{ $application->review->text }}</span>
+                                    </h5>
+                                @else
+                                    <x-bf::form url="/create-comment" method="post">
+                                        <x-bf::hidden value="{{ $application->id }}" name="application_id" />
+                                        <x-bf::textarea label="Комментарий" placeholder="Оставьте комментарий тут..."
+                                            rows="1" class="rounded-4" name="text" />
+                                        <x-bf::submit class="btn w-100 rounded-4">Оставить комментарий</x-bf::submit>
+                                    </x-bf::form>
+                                @endif
+                            </div>
+
+
+                            @foreach ($application->status_history as $switch_status)
+                                <h4 class="fs-6 fw-normal border-bottom pb-3 mb-1">
+                                    Обновлён статус - "{{ $switch_status->status->name }}" в
+                                    {{ $switch_status->created_at->format('d.m.Y в H:i') }}
+                                </h4>
+                            @endforeach
                         </div>
                     </div>
                 </div>

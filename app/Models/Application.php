@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\ApplicationStatusHistory;
 
 class Application extends Model
 {
@@ -32,6 +33,11 @@ class Application extends Model
     public function review()
     {
         return $this->hasOne(Review::class);
+    }
+
+    public function status_history()
+    {
+        return $this->hasMany(ApplicationStatusHistory::class);
     }
 
     protected function casts(): array
