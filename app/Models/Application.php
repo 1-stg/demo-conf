@@ -4,11 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\ApplicationStatusHistory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Application extends Model
 {
     protected $fillable = ['room_id', 'conf_start', 'payment_id', 'status_id', 'user_id'];
     public $timestamps = false;
+    use SoftDeletes;
 
     public function payment()
     {

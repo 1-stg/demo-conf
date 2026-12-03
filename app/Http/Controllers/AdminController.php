@@ -7,47 +7,39 @@ use App\Models\Payment;
 use App\Models\Status;
 use App\Models\Room;
 use App\Models\ApplicationStatusHistory;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    public function showAdminPage(Request $request)
+    public function showAdminApplicationsPage()
     {
-        $statuses = Status::pluck('name', 'id')->all();
-        $rooms = Room::pluck('name', 'id')->all();
-        $payments = Payment::pluck('name', 'id')->all();
+        return view('pages.admin.applications');
+    }
 
-        $query = Application::with(['room', 'payment', 'status', 'review', 'user']);
+    public function showAdminUsersPage()
+    {
+        $users = User::with(['role'])->paginate(3);
+        $deleted_users = User::onlyTrashed()->paginate(3);
+        return view('pages.admin.users', compact('users', 'deleted_users'));
+    }
 
-        if ($request->filled('search')) {
-            $query->whereHas('room', function ($q) use ($request) {
-                $q->where('name', 'like', "%{$request->search}%");
-            });
-        }
+    public function delete(int $id)
+    {
+        $user = User::find($id);
 
-        if ($request->filled('status_id')) {
-            $query->where('status_id', $request->status_id);
-        }
+        $user->delete();
 
-        if ($request->filled('room_id')) {
-            $query->where('room_id', $request->room_id);
-        }
+        return redirect('/admin/users')->with('success', 'Пользователь удалён!');
+    }
 
-        if ($request->filled('payment_id')) {
-            $query->where('payment_id', $request->payment_id);
-        }
+    public function restore(int $id)
+    {
+        $user = User::onlyTrashed()->findOrFail($id);
 
-        if ($request->sort === 'date_asc') {
-            $query->orderBy('conf_start', 'desc');
-        } elseif ($request->sort === 'date_desc') {
-            $query->orderBy('conf_start', 'asc');
-        } else {
-            $query->latest('conf_start');
-        }
+        $user->restore();
 
-        $applications = $query->paginate(3)->withQueryString();
-
-        return view('pages.admin.admin', compact('applications', 'statuses', 'rooms', 'payments'));
+        return redirect('/admin/users')->with('success', 'Пользователь восстановлен!');
     }
 
 
@@ -57,10 +49,10 @@ class AdminController extends Controller
             'application_id' => 'required',
             'status_id' => 'required',
         ]);
-        
+
         $application = Application::findOrFail($data['application_id']);
         $application->status_id = $data['status_id'];
-        
+
         $application->save();
 
         ApplicationStatusHistory::create($data);

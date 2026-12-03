@@ -32,7 +32,10 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('admin')->group(function () {
-    Route::get('/admin', [AdminController::class, 'showAdminPage']);
+    Route::get('/admin/applications', [AdminController::class, 'showAdminApplicationsPage']);
+    Route::get('/admin/users', [AdminController::class, 'showAdminUsersPage']);
 
     Route::post('/switch-status', [AdminController::class, 'switchStatus']);
+    Route::delete('/admin/users/{id}', [AdminController::class, 'delete']);
+    Route::patch('/admin/users/{id}', [AdminController::class, 'restore']);
 });
